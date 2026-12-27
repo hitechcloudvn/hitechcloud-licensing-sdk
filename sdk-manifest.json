@@ -1,0 +1,714 @@
+{
+  "key": "licensing",
+  "title": "HiTechCloud Licensing (ELMS)",
+  "summary_en": "Software licence verification/activation and update checks for HostBill/WHMCS modules and other software, plus signed partner endpoints to create and manage licences.",
+  "summary_vi": "Kiểm tra/kích hoạt bản quyền phần mềm và kiểm tra cập nhật cho module HostBill/WHMCS và phần mềm khác, kèm nhóm endpoint đối tác có ký để tạo và quản lý license.",
+  "products": [
+    "/dich-vu-developer-module-hostbill-whmcs-chuyen-nghiep"
+  ],
+  "portal": "https://licensing.hitechcloud.vn/khach-hang",
+  "docs": "https://developers.hitechcloud.vn/tai-lieu/dich-vu-developer-module-hostbill-whmcs-chuyen-nghiep",
+  "base_url": "https://licensing.hitechcloud.vn/api",
+  "env_prefix": "HITECHCLOUD_LICENSING",
+  "auth": {
+    "type": "hmac",
+    "key_header": "X-Api-Key",
+    "timestamp_header": "X-Timestamp",
+    "nonce_header": null,
+    "signature_header": "X-Signature",
+    "path_includes_base_path": null,
+    "timestamp_unit": "s",
+    "signature_encoding": "hex",
+    "canonical": "TS + \".\" + API_KEY + \".\" + SHA256HEX(RAW_BODY)   (HMAC-SHA256 keyed with the API secret; method and path are NOT signed)",
+    "key_hint": "X-Api-Key = API key issued by HiTechCloud (secret delivered separately)",
+    "canonical_parts": [
+      "TIMESTAMP",
+      "KEY",
+      "BODY_SHA256"
+    ],
+    "canonical_separator": "."
+  },
+  "request_format": "Body JSON (Content-Type: application/json) or application/x-www-form-urlencoded; multipart rejected (422). Fields are read from the body only.",
+  "idempotency_header": null,
+  "error_format": "{\"status\":false,\"message\":\"<text>\",\"data\":[]}  (success: {\"status\":true,\"message\":\"…\",\"data\":{…}}; HTTP 200/4xx/422/429/503)",
+  "endpoints": [
+    {
+      "id": "verifyLicense",
+      "group": "license",
+      "method": "POST",
+      "path": "/license/verify",
+      "summary_en": "Verify a license (no activation recorded); returns license data and a signed local key.",
+      "summary_vi": "Kiểm tra bản quyền (không ghi kích hoạt); trả dữ liệu license và local key.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain of the installation (≤190)"
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "required": false,
+          "description": "Server IP (valid IPv4/IPv6)"
+        },
+        {
+          "name": "product",
+          "type": "string",
+          "required": false,
+          "description": "Product key; mismatch → error"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "activateLicense",
+      "group": "license",
+      "method": "POST",
+      "path": "/license/activate",
+      "summary_en": "Register an activation for a domain (respects activation_limit).",
+      "summary_vi": "Đăng ký kích hoạt cho tên miền (theo activation_limit).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain (≤190)"
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "required": false,
+          "description": "Server IP (≤45, valid IP)"
+        },
+        {
+          "name": "product",
+          "type": "string",
+          "required": false,
+          "description": "Product key"
+        },
+        {
+          "name": "server_hostname",
+          "type": "string",
+          "required": false,
+          "description": "≤190"
+        },
+        {
+          "name": "install_path",
+          "type": "string",
+          "required": false,
+          "description": "≤255"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "deactivateLicense",
+      "group": "license",
+      "method": "POST",
+      "path": "/license/deactivate",
+      "summary_en": "Remove the activation of a domain.",
+      "summary_vi": "Gỡ kích hoạt theo tên miền.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key (not validated server-side; empty → license invalid)"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain (≤190)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "verifyLocalKey",
+      "group": "license",
+      "method": "POST",
+      "path": "/license/verify_local",
+      "summary_en": "Check a previously issued local key offline-style.",
+      "summary_vi": "Kiểm tra local key đã cấp.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "local_key",
+          "type": "string",
+          "required": true,
+          "description": "Local key returned by verify"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain"
+        },
+        {
+          "name": "ip",
+          "type": "string",
+          "required": false,
+          "description": "IP"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "publicVerifyLicense",
+      "group": "license",
+      "method": "POST",
+      "path": "/license/public_verify",
+      "summary_en": "Public lookup of a license status (can be disabled by the operator → 403).",
+      "summary_vi": "Tra cứu công khai trạng thái bản quyền (có thể bị tắt → 403).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "Domain"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "checkUpdates",
+      "group": "updates",
+      "method": "POST",
+      "path": "/updates/check",
+      "summary_en": "Latest published version of a product; license must be active/reissued if given.",
+      "summary_vi": "Phiên bản mới nhất của sản phẩm; nếu gửi license_key thì phải đang hoạt động.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "product",
+          "type": "string",
+          "required": true,
+          "description": "Product key"
+        },
+        {
+          "name": "current_version",
+          "type": "string",
+          "required": false,
+          "description": "Installed version (update_available computed with version_compare)"
+        },
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": false,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "listProducts",
+      "group": "products",
+      "method": "GET",
+      "path": "/products",
+      "summary_en": "Active products (id, product_name, product_key, latest_version, download_url, update_notes, description). POST is also accepted.",
+      "summary_vi": "Sản phẩm đang bán. Cũng nhận POST.",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "getProductVersionJson",
+      "group": "products",
+      "method": "GET",
+      "path": "/products/{product_key}/version.json",
+      "summary_en": "version.json of the latest published version (pretty JSON, not the {status,message,data} envelope).",
+      "summary_vi": "version.json của phiên bản mới nhất (JSON thường, không bọc envelope).",
+      "query": [],
+      "body": null,
+      "body_fields": [],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": false
+    },
+    {
+      "id": "createLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/create",
+      "summary_en": "[Partner, signed] Create a license. If the key is bound to a product, product_* is forced to it.",
+      "summary_vi": "[Đối tác, ký] Tạo license. Khoá gắn sản phẩm thì product_* bị ép theo sản phẩm đó.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "product_id",
+          "type": "integer|string",
+          "required": false,
+          "description": "Product id (or product_key / product / product_name); required unless the API key is product-bound"
+        },
+        {
+          "name": "product_key",
+          "type": "string",
+          "required": false,
+          "description": "Alternative product identifier"
+        },
+        {
+          "name": "customer_name",
+          "type": "string",
+          "required": false,
+          "description": "≤150 (alias: customer)"
+        },
+        {
+          "name": "customer_email",
+          "type": "string",
+          "required": false,
+          "description": "Valid email, ≤190"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "≤190"
+        },
+        {
+          "name": "ip_address",
+          "type": "string",
+          "required": false,
+          "description": "≤45 (alias: ip)"
+        },
+        {
+          "name": "directory",
+          "type": "string",
+          "required": false,
+          "description": "Install path ≤255 (alias: install_path)"
+        },
+        {
+          "name": "activation_limit",
+          "type": "integer",
+          "required": false,
+          "description": "Default 1, min 1"
+        },
+        {
+          "name": "expiry_date",
+          "type": "string",
+          "required": false,
+          "description": "Date parsable by strtotime (alias: expiry)"
+        },
+        {
+          "name": "domain_lock",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "ip_lock",
+          "type": "boolean",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "license_type",
+          "type": "string",
+          "required": false,
+          "description": "Defaults to the product's type"
+        },
+        {
+          "name": "notes",
+          "type": "string",
+          "required": false,
+          "description": ""
+        },
+        {
+          "name": "whmcs_service_id",
+          "type": "integer",
+          "required": false,
+          "description": "Billing service id; reuses the existing license of that service"
+        },
+        {
+          "name": "allow_duplicate",
+          "type": "boolean",
+          "required": false,
+          "description": "Allow a second active license on the same domain (alias: force)"
+        },
+        {
+          "name": "reuse_existing",
+          "type": "boolean",
+          "required": false,
+          "description": "Update and return an existing active license for the domain"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "renewLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/renew",
+      "summary_en": "[Partner, signed] Renew a license.",
+      "summary_vi": "[Đối tác, ký] Gia hạn license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        },
+        {
+          "name": "expiry_date",
+          "type": "string",
+          "required": false,
+          "description": "New expiry (alias: expiry)"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "resetLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/reset",
+      "summary_en": "[Partner, signed] Reset activations/bindings of a license.",
+      "summary_vi": "[Đối tác, ký] Đặt lại kích hoạt của license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    },
+    {
+      "id": "reissueLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/reissue",
+      "summary_en": "[Partner, signed] Reissue a license.",
+      "summary_vi": "[Đối tác, ký] Cấp lại license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    },
+    {
+      "id": "revokeLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/revoke",
+      "summary_en": "[Partner, signed] Revoke a license (deletes the license row — irreversible).",
+      "summary_vi": "[Đối tác, ký] Thu hồi license (xoá hẳn — không hoàn tác).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "suspendLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/suspend",
+      "summary_en": "[Partner, signed] Suspend a license.",
+      "summary_vi": "[Đối tác, ký] Tạm ngưng license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    },
+    {
+      "id": "unsuspendLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/unsuspend",
+      "summary_en": "[Partner, signed] Reactivate a suspended license.",
+      "summary_vi": "[Đối tác, ký] Mở lại license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    },
+    {
+      "id": "terminateLicense",
+      "group": "partner",
+      "method": "POST",
+      "path": "/license/terminate",
+      "summary_en": "[Partner, signed] Terminate a license.",
+      "summary_vi": "[Đối tác, ký] Chấm dứt license.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "contractCreateLicense",
+      "group": "contract",
+      "method": "POST",
+      "path": "/contract/create",
+      "summary_en": "[Partner, signed] Generate a license from a contract key.",
+      "summary_vi": "[Đối tác, ký] Sinh license từ contract key.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "contract_key",
+          "type": "string",
+          "required": true,
+          "description": "Contract key"
+        },
+        {
+          "name": "customer_name",
+          "type": "string",
+          "required": false,
+          "description": "≤150"
+        },
+        {
+          "name": "customer_email",
+          "type": "string",
+          "required": false,
+          "description": "≤190"
+        },
+        {
+          "name": "domain",
+          "type": "string",
+          "required": false,
+          "description": "≤190"
+        },
+        {
+          "name": "ip_address",
+          "type": "string",
+          "required": false,
+          "description": "≤45"
+        },
+        {
+          "name": "expiry_date",
+          "type": "string",
+          "required": false,
+          "description": "YYYY-MM-DD"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "contractDestroyLicense",
+      "group": "contract",
+      "method": "POST",
+      "path": "/contract/destroy",
+      "summary_en": "[Partner, signed] Delete a license generated under a contract (if the contract allows).",
+      "summary_vi": "[Đối tác, ký] Xoá license thuộc contract (nếu contract cho phép).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "contract_key",
+          "type": "string",
+          "required": true,
+          "description": "Contract key"
+        },
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": true,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": true,
+      "auth_required": true
+    },
+    {
+      "id": "contractInfo",
+      "group": "contract",
+      "method": "POST",
+      "path": "/contract/info",
+      "summary_en": "[Partner, signed] Contract quota and permissions.",
+      "summary_vi": "[Đối tác, ký] Hạn mức và quyền của contract.",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "contract_key",
+          "type": "string",
+          "required": true,
+          "description": "Contract key"
+        }
+      ],
+      "response": "json",
+      "idempotent": true,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    },
+    {
+      "id": "getDownload",
+      "group": "downloads",
+      "method": "POST",
+      "path": "/downloads/get",
+      "summary_en": "[Partner, signed] Get a download for a product version (license required if the version demands it).",
+      "summary_vi": "[Đối tác, ký] Lấy bản tải của phiên bản (cần license nếu phiên bản yêu cầu).",
+      "query": [],
+      "body": "json",
+      "body_fields": [
+        {
+          "name": "product_key",
+          "type": "string",
+          "required": true,
+          "description": "Product key"
+        },
+        {
+          "name": "version",
+          "type": "string",
+          "required": true,
+          "description": "Version"
+        },
+        {
+          "name": "license_key",
+          "type": "string",
+          "required": false,
+          "description": "License key"
+        }
+      ],
+      "response": "json",
+      "idempotent": false,
+      "requires_idempotency_key": false,
+      "dangerous": false,
+      "auth_required": true
+    }
+  ],
+  "webhook": null,
+  "rate_limits_en": "Per real client IP: 120 requests / 60 s (429 'Rate limit exceeded'); after 30 failed (4xx) calls within 600 s the IP is backed off (429 'Too many failed attempts.'). Field length limits enforced (422 'Field value too long').",
+  "rate_limits_vi": "Theo IP thật: 120 yêu cầu / 60 giây (429 'Rate limit exceeded'); 30 lượt lỗi 4xx trong 600 giây thì IP bị lùi (429 'Too many failed attempts.'). Vượt độ dài trường → 422 'Field value too long'.",
+  "sandbox": false
+}
