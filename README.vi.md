@@ -7,7 +7,7 @@
 
 Kiểm tra/kích hoạt bản quyền phần mềm và kiểm tra cập nhật cho module HostBill/WHMCS và phần mềm khác, kèm nhóm endpoint đối tác có ký để tạo và quản lý license.
 
-Bộ SDK chính thức cho **HiTechCloud Licensing (ELMS)** bằng 8 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. Gồm 20 endpoint trong 6 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
+Bộ SDK chính thức cho **HiTechCloud Licensing (ELMS)** bằng 11 ngôn ngữ: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. Gồm 20 endpoint trong 6 nhóm, sinh từ cùng một manifest nên mọi ngôn ngữ hoạt động giống nhau.
 
 | | |
 |---|---|
@@ -32,18 +32,21 @@ Mọi tuỳ chọn đều truyền được vào hàm tạo client. Mỗi yêu c
 
 ## Cài đặt
 
-Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems đã chuẩn bị sẵn và sẽ bật khi có token registry.
+Gói được build và đính kèm trong từng [GitHub release](https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases); gói PHP có trên Packagist, crate Rust có trên crates.io, gói Kotlin có trên GitHub Packages, gói Swift dùng thẳng qua tag git; việc đăng lên npm, PyPI, Maven Central, NuGet, RubyGems, pub.dev đã chuẩn bị sẵn và sẽ bật khi có tài khoản/token registry.
 
 | Ngôn ngữ | Cài đặt |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases/download/v0.1.0/hitechcloud-licensing-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-licensing @ git+https://github.com/hitechcloudvn/hitechcloud-licensing-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-licensing-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases/download/v0.2.0/hitechcloud-licensing-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-licensing @ git+https://github.com/hitechcloudvn/hitechcloud-licensing-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-licensing-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/licensing-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/licensing-sdk)) |
-| Java 17+ | tải `hitechcloud-licensing-0.1.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-licensing:0.1.0` khi đã đăng) |
-| C# / .NET 8 | tải `HiTechCloud.Licensing.0.1.0.nupkg` trong release (`dotnet add package HiTechCloud.Licensing` khi đã đăng) |
-| Ruby 3.1+ | `gem "hitechcloud-licensing", git: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | tải `hitechcloud-licensing-0.2.0.jar` trong release (Maven `vn.hitechcloud:hitechcloud-licensing:0.2.0` khi đã đăng) |
+| C# / .NET 8 | tải `HiTechCloud.Licensing.0.2.0.nupkg` trong release (`dotnet add package HiTechCloud.Licensing` khi đã đăng) |
+| Ruby 3.1+ | `gem "hitechcloud-licensing", git: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-licensing` ([crates.io](https://crates.io/crates/hitechcloud-licensing)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-licensing-kotlin:0.2.0")` từ GitHub Packages ([cấu hình](kotlin/README.md#install); Maven Central khi đã đăng) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk.git", from: "0.2.0")`, product `HiTechCloudLicensing` |
+| Dart 3.3+ / Flutter | `hitechcloud_licensing: {git: {url: https://github.com/hitechcloudvn/hitechcloud-licensing-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_licensing` khi đã lên pub.dev) |
 
 Ví dụ nhanh cho từng ngôn ngữ có trong [README.md](README.md#quick-start) và thư mục `examples/` của mỗi ngôn ngữ.
 
