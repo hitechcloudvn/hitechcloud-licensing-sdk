@@ -1,6 +1,6 @@
 # HiTechCloud Licensing (ELMS) — Java SDK
 
-Maven coordinates: `vn.hitechcloud:hitechcloud-licensing:0.2.0` (Java 17+).
+Maven coordinates: `vn.hitechcloud:hitechcloud-licensing:0.2.1` (Java 17+).
 
 ```java
 LicensingClient client = ClientOptions.builder()
