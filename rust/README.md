@@ -4,7 +4,7 @@ Official Rust SDK for HiTechCloud Licensing (ELMS). Async (Tokio + reqwest with 
 
 ```toml
 [dependencies]
-hitechcloud-licensing = "0.1"
+hitechcloud-licensing = "0.2"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
 ```
 

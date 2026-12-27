@@ -7,7 +7,7 @@
 
 Software licence verification/activation and update checks for HostBill/WHMCS modules and other software, plus signed partner endpoints to create and manage licences.
 
-Official SDKs for **HiTechCloud Licensing (ELMS)** in 8 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust. 20 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
+Official SDKs for **HiTechCloud Licensing (ELMS)** in 11 languages: TypeScript, Python, Go, PHP, Java, C#, Ruby, Rust, Kotlin, Swift, Dart. 20 endpoints in 6 groups, all generated from one manifest so every language behaves the same.
 
 | | |
 |---|---|
@@ -34,18 +34,21 @@ Every option can also be passed to the client constructor. Requests time out aft
 
 ## Install
 
-Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases); PHP packages are on Packagist and Rust crates on crates.io; publishing to npm, PyPI, Maven Central, NuGet and RubyGems is prepared and switches on once those registry tokens are configured.
+Packages are built and attached to every [GitHub release](https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases); PHP packages are on Packagist, Rust crates on crates.io, Kotlin artifacts on GitHub Packages, and the Swift package is used straight from the git tag; publishing to npm, PyPI, Maven Central, NuGet, RubyGems and pub.dev is prepared and switches on once those registry accounts are configured.
 
 | Language | Install |
 |---|---|
-| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases/download/v0.1.0/hitechcloud-licensing-0.1.0.tgz` |
-| Python 3.10+ | `pip install "hitechcloud-licensing @ git+https://github.com/hitechcloudvn/hitechcloud-licensing-sdk@v0.1.0#subdirectory=python"` |
-| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-licensing-sdk/go@v0.1.0` |
+| TypeScript / JavaScript (Node.js 18+) | `npm install https://github.com/hitechcloudvn/hitechcloud-licensing-sdk/releases/download/v0.2.0/hitechcloud-licensing-0.2.0.tgz` |
+| Python 3.10+ | `pip install "hitechcloud-licensing @ git+https://github.com/hitechcloudvn/hitechcloud-licensing-sdk@v0.2.0#subdirectory=python"` |
+| Go 1.21+ | `go get github.com/hitechcloudvn/hitechcloud-licensing-sdk/go@v0.2.0` |
 | PHP 8.1+ | `composer require hitechcloud/licensing-sdk` ([Packagist](https://packagist.org/packages/hitechcloud/licensing-sdk)) |
-| Java 17+ | download `hitechcloud-licensing-0.1.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-licensing:0.1.0` once published) |
-| C# / .NET 8 | download `HiTechCloud.Licensing.0.1.0.nupkg` from the release (`dotnet add package HiTechCloud.Licensing` once published) |
-| Ruby 3.1+ | `gem "hitechcloud-licensing", git: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk", tag: "v0.1.0", glob: "ruby/*.gemspec"` |
+| Java 17+ | download `hitechcloud-licensing-0.2.0.jar` from the release (Maven `vn.hitechcloud:hitechcloud-licensing:0.2.0` once published) |
+| C# / .NET 8 | download `HiTechCloud.Licensing.0.2.0.nupkg` from the release (`dotnet add package HiTechCloud.Licensing` once published) |
+| Ruby 3.1+ | `gem "hitechcloud-licensing", git: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk", tag: "v0.2.0", glob: "ruby/*.gemspec"` |
 | Rust (stable) | `cargo add hitechcloud-licensing` ([crates.io](https://crates.io/crates/hitechcloud-licensing)) |
+| Kotlin (JVM 8+, Android) | `implementation("vn.hitechcloud:hitechcloud-licensing-kotlin:0.2.0")` from GitHub Packages ([setup](kotlin/README.md#install); Maven Central once published) |
+| Swift 5.9+ (iOS 15+, macOS 12+, Linux) | `.package(url: "https://github.com/hitechcloudvn/hitechcloud-licensing-sdk.git", from: "0.2.0")`, product `HiTechCloudLicensing` |
+| Dart 3.3+ / Flutter | `hitechcloud_licensing: {git: {url: https://github.com/hitechcloudvn/hitechcloud-licensing-sdk.git, path: dart, ref: v0.2.0}}` (`dart pub add hitechcloud_licensing` once on pub.dev) |
 
 ## Quick start
 
@@ -74,7 +77,28 @@ client, err := licensing.NewClient(licensing.Options{}) // reads HITECHCLOUD_LIC
 result, err := client.Products.ListProducts(ctx)
 ```
 
-Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/)) has its own README, an example and tests.
+**Kotlin**
+
+```kotlin
+val client = Licensing() // reads HITECHCLOUD_LICENSING_*
+val result = client.products.listProducts() // suspend
+```
+
+**Swift**
+
+```swift
+let client = try Licensing() // reads HITECHCLOUD_LICENSING_*
+let result = try await client.products.listProducts()
+```
+
+**Dart / Flutter**
+
+```dart
+final client = Licensing(); // reads HITECHCLOUD_LICENSING_*
+final result = await client.products.listProducts();
+```
+
+Every language folder ([`typescript/`](typescript/), [`python/`](python/), [`go/`](go/), [`php/`](php/), [`java/`](java/), [`csharp/`](csharp/), [`ruby/`](ruby/), [`rust/`](rust/), [`kotlin/`](kotlin/), [`swift/`](swift/), [`dart/`](dart/)) has its own README, an example and tests.
 
 ## Endpoints
 
