@@ -14,7 +14,6 @@ Download: [PowerPoint](hitechcloud-licensing-sdk-en.pptx) · [PDF](hitechcloud-l
 | --- | --- |
 | Licence keys are issued from a spreadsheet | createLicense returns a key bound to a product |
 | Customers learn about updates weeks later | checkUpdates tells the installed module what is new |
-| The mobile team and the server team read the API differently | Kotlin, Swift and Dart clients follow the same rules as the server ones |
 | Error handling means comparing status codes by hand | Errors arrive as types: authentication, not found, rate limit and more |
 
 ## For authors and for partners

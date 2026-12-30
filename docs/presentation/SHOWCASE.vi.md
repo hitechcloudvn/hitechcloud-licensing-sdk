@@ -14,7 +14,6 @@ Tải về: [PowerPoint](hitechcloud-licensing-sdk-vi.pptx) · [PDF](hitechcloud
 | --- | --- |
 | Khoá bản quyền được cấp từ bảng tính | createLicense trả về khoá gắn với sản phẩm |
 | Khách biết có bản mới sau vài tuần | checkUpdates báo cho module đang cài biết có gì mới |
-| Nhóm di động và nhóm máy chủ hiểu API mỗi bên một kiểu | Client Kotlin, Swift, Dart theo cùng quy tắc với client phía máy chủ |
 | Xử lý lỗi bằng cách so mã trạng thái từng chỗ | Lỗi có kiểu riêng: xác thực, không tìm thấy, vượt giới hạn và các loại khác |
 
 ## Cho tác giả và cho đối tác
